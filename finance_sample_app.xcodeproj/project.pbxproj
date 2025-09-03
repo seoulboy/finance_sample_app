@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		7138FD5D2E67F710001A6FD6 /* SnapKit in Frameworks */ = {isa = PBXBuildFile; productRef = 7138FD5C2E67F710001A6FD6 /* SnapKit */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		7138FD282E67E8AD001A6FD6 /* finance_sample_app.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = finance_sample_app.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
@@ -14,7 +18,7 @@
 		7138FD3A2E67E8AF001A6FD6 /* Exceptions for "finance_sample_app" folder in "finance_sample_app" target */ = {
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
-				Info.plist,
+				App/Info.plist,
 			);
 			target = 7138FD272E67E8AD001A6FD6 /* finance_sample_app */;
 		};
@@ -36,6 +40,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				7138FD5D2E67F710001A6FD6 /* SnapKit in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -78,6 +83,7 @@
 			);
 			name = finance_sample_app;
 			packageProductDependencies = (
+				7138FD5C2E67F710001A6FD6 /* SnapKit */,
 			);
 			productName = finance_sample_app;
 			productReference = 7138FD282E67E8AD001A6FD6 /* finance_sample_app.app */;
@@ -107,6 +113,9 @@
 			);
 			mainGroup = 7138FD1F2E67E8AD001A6FD6;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				7138FD5B2E67F710001A6FD6 /* XCRemoteSwiftPackageReference "SnapKit" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 7138FD292E67E8AD001A6FD6 /* Products */;
 			projectDirPath = "";
@@ -147,7 +156,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = QZA35QY3B5;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = finance_sample_app/Info.plist;
+				INFOPLIST_FILE = finance_sample_app/App/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -174,7 +183,7 @@
 				CURRENT_PROJECT_VERSION = 1;
 				DEVELOPMENT_TEAM = QZA35QY3B5;
 				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = finance_sample_app/Info.plist;
+				INFOPLIST_FILE = finance_sample_app/App/Info.plist;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchStoryboardName = LaunchScreen;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
@@ -333,6 +342,25 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		7138FD5B2E67F710001A6FD6 /* XCRemoteSwiftPackageReference "SnapKit" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/SnapKit/SnapKit.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 5.7.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		7138FD5C2E67F710001A6FD6 /* SnapKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 7138FD5B2E67F710001A6FD6 /* XCRemoteSwiftPackageReference "SnapKit" */;
+			productName = SnapKit;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 7138FD202E67E8AD001A6FD6 /* Project object */;
 }

@@ -29,7 +29,7 @@ final class SignUpViewController: UIViewController {
         self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
         title = "회원가입"
-        addTargetsToTextFields()
+        addTargetsViewsWithAction()
         bindOutputs()
     }
     
@@ -43,11 +43,12 @@ final class SignUpViewController: UIViewController {
         setupViews()
     }
     
-    private func addTargetsToTextFields() {
+    private func addTargetsViewsWithAction() {
         idField.textField.addTarget(self, action: #selector(idFieldDidChange(_:)), for: .editingChanged)
         passwordField.textField.addTarget(self, action: #selector(passwordFieldDidChange(_:)), for: .editingChanged)
         phoneField.textField.addTarget(self, action: #selector(phoneFieldDidChange(_:)), for: .editingChanged)
         emailField.textField.addTarget(self, action: #selector(emailFieldDidChange(_:)), for: .editingChanged)
+        submitButton.addTarget(self, action: #selector(tappedSubmit(_:)), for: .touchUpInside)
     }
     
     private func bindOutputs() {
@@ -113,4 +114,7 @@ final class SignUpViewController: UIViewController {
         viewModel.updatedPhoneField(textField.text ?? "")
     }
     
+    @objc func tappedSubmit(_ button: UIButton) {
+        viewModel.tappedSubmit()
+    }
 }

@@ -5,15 +5,10 @@
 //  Created by Imho Jang on 9/3/25.
 //
 
-struct SignUpViewConfig {
-    let idFieldTitle = "아이디"
-    let idFieldWarning = "아이디는 영문 소문자로 7자 이상 입력해주세요"
-    let passwordFieldTitle = "패스워드"
-    let passwordFieldWarning = "패스워드는 영문 대문자, 소문자, 숫자, 특수문자를 각각 1자 이상 포함해 10자 이상 입력해주세요"
-    let emailFieldTitle = "이메일"
-    let emailFieldWarning = "이메일은 xxxx@xxxx.xx 형식으로 입력해주세요"
-    let phoneFieldTitle = "휴대폰 번호"
-    let phoneFieldWarning = "휴대폰 번호는 010-XXXX-XXXX 형식으로 입력해주세요."
+import Foundation
+
+protocol SignUpViewModelNavigationDelegate: AnyObject {
+    func moveToMainScreen()
 }
 
 protocol SignUpViewModelInterface {
@@ -62,26 +57,36 @@ final class SignUpViewModel: SignUpViewModelInterface {
     func updatedPasswordField(_ text: String) { passwordFieldText = text }
     func updatedEmailField(_ text: String) { emailFieldText = text }
     func updatedPhoneField(_ text: String) { phoneFieldText = text }
-    func tappedSubmit() { }
+    func tappedSubmit() { saveLoginStatus() ; navigationDelegate?.moveToMainScreen() }
     
-    func validateId() {
+    weak var navigationDelegate: SignUpViewModelNavigationDelegate?
+    
+    init(navigationDelegate: SignUpViewModelNavigationDelegate) {
+        self.navigationDelegate = navigationDelegate
+    }
+    
+    private func validateId() {
         idFieldState = IdValidator().validate(idFieldText)
     }
     
-    func validatePassword() {
+    private func validatePassword() {
         passwordFieldState = PasswordValidator().validate(passwordFieldText)
     }
     
-    func validateEmail() {
+    private func validateEmail() {
         emailFieldState = EmailAddressValidator().validate(emailFieldText)
     }
     
-    func validatePhone() {
+    private func validatePhone() {
         phoneFieldState = PhoneValidator().validate(phoneFieldText)
     }
     
-    func updateSubmit() {
+    private func updateSubmit() {
         let isSubmitEnabled = [idFieldState, passwordFieldState, emailFieldState, phoneFieldState].allSatisfy { $0 == .valid }
         onSubmitEnabled?(isSubmitEnabled)
+    }
+    
+    private func saveLoginStatus() {
+        UserDefaults.standard.set(true, forKey: "isLoggedIn")
     }
 }

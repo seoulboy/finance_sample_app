@@ -24,11 +24,22 @@
 		};
 /* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
+/* Begin PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+		7137A2042E68699200E65814 /* Exceptions for "finance_sample_app" folder in "Compile Sources" phase from "finance_sample_app" target */ = {
+			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
+			buildPhase = 7138FD242E67E8AD001A6FD6 /* Sources */;
+			membershipExceptions = (
+				Screens/Main/MockData/MainMockData.json,
+			);
+		};
+/* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */
+
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		7138FD2A2E67E8AD001A6FD6 /* finance_sample_app */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			exceptions = (
 				7138FD3A2E67E8AF001A6FD6 /* Exceptions for "finance_sample_app" folder in "finance_sample_app" target */,
+				7137A2042E68699200E65814 /* Exceptions for "finance_sample_app" folder in "Compile Sources" phase from "finance_sample_app" target */,
 			);
 			path = finance_sample_app;
 			sourceTree = "<group>";

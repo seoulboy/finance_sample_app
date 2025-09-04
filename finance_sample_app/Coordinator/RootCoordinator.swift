@@ -1,0 +1,48 @@
+//
+//  RootCoordinator.swift
+//  finance_sample_app
+//
+//  Created by Imho Jang on 9/4/25.
+//
+
+import UIKit
+
+final class RootCoordinator: Coordinator {
+    
+    var navigationController: UINavigationController
+    var childCoordinator = [Coordinator]()
+    weak var parentCoordinator: Coordinator?
+    
+    init(navigationController: UINavigationController) {
+        self.navigationController = navigationController
+        /// Root Coordinator는 가장 루트에 있기 때문에 예외적으로 parentCoordinator이 nil 입니다
+        parentCoordinator = nil
+    }
+    
+    func start() {
+        let isLoggedIn = UserDefaults.standard.bool(forKey: "isLoggedIn")
+        
+        if isLoggedIn {
+            moveToMainScreen()
+        } else {
+            moveToSignUp()
+        }
+    }
+    
+    /// Root Coordinator는 가장 루트에 있기 때문에 예외적으로 stop 메서드 구현을 비워두었습니다
+    func stop() {}
+    
+    func moveToMainScreen() {
+        let coordinator = MainCoordinator(navigationController: navigationController,
+                                          parentCoordinator: self)
+        coordinator.start()
+        childCoordinator.append(coordinator)
+    }
+    
+    func moveToSignUp() {
+        let coordinator = SignUpCoordinator(navigationController: navigationController,
+                                            parentCoordinator: self)
+        coordinator.start()
+        childCoordinator.append(coordinator)
+    }
+}

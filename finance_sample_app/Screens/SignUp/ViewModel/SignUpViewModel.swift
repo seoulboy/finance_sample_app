@@ -14,24 +14,22 @@ protocol SignUpViewModelNavigationDelegate: AnyObject {
 protocol SignUpViewModelInterface {
     var config: SignUpViewConfig { get }
     
-    func updatedIdField(_ text: String)
-    func updatedPasswordField(_ text: String)
-    func updatedEmailField(_ text: String)
-    func updatedPhoneField(_ text: String)
-    func tappedSubmit()
-    
     var onIdFieldState: ((ValidationState) -> Void)? { get set }
     var onPasswordFieldState: ((ValidationState) -> Void)? { get set }
     var onPhoneFieldState: ((ValidationState) -> Void)? { get set }
     var onEmailFieldState: ((ValidationState) -> Void)? { get set }
     var onSubmitEnabled: ((Bool) -> Void)? { get set }
+
+    func updatedIdField(_ text: String)
+    func updatedPasswordField(_ text: String)
+    func updatedEmailField(_ text: String)
+    func updatedPhoneField(_ text: String)
+    func tappedSubmit()
 }
 
 final class SignUpViewModel: SignUpViewModelInterface {
     
-    let config = SignUpViewConfig()
-    
-    // state
+    // MARK: State
     
     private var idFieldText: String = "" { didSet { validateId() } }
     private var passwordFieldText: String = "" { didSet { validatePassword() } }
@@ -43,7 +41,7 @@ final class SignUpViewModel: SignUpViewModelInterface {
     private var emailFieldState: ValidationState = .none { didSet { onEmailFieldState?(emailFieldState) ; updateSubmit() } }
     private var phoneFieldState: ValidationState = .none { didSet { onPhoneFieldState?(phoneFieldState) ; updateSubmit() } }
     
-    // output
+    // MARK: Output
     
     var onIdFieldState: ((ValidationState) -> Void)?
     var onPasswordFieldState: ((ValidationState) -> Void)?
@@ -51,7 +49,7 @@ final class SignUpViewModel: SignUpViewModelInterface {
     var onEmailFieldState: ((ValidationState) -> Void)?
     var onSubmitEnabled: ((Bool) -> Void)?
     
-    // input
+    // MARK: Input
     
     func updatedIdField(_ text: String) { idFieldText = text }
     func updatedPasswordField(_ text: String) { passwordFieldText = text }
@@ -59,11 +57,18 @@ final class SignUpViewModel: SignUpViewModelInterface {
     func updatedPhoneField(_ text: String) { phoneFieldText = text }
     func tappedSubmit() { saveLoginStatus() ; navigationDelegate?.moveToMainScreen() }
     
+    // MARK: Properties
+    
     weak var navigationDelegate: SignUpViewModelNavigationDelegate?
+    let config = SignUpViewConfig()
+    
+    // MARK: Constructor
     
     init(navigationDelegate: SignUpViewModelNavigationDelegate) {
         self.navigationDelegate = navigationDelegate
     }
+    
+    // MARK: Methods
     
     private func validateId() {
         idFieldState = IdValidator().validate(idFieldText)

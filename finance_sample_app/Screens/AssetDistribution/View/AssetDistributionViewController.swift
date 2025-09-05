@@ -8,19 +8,18 @@
 import UIKit
 import SnapKit
 
-final class MainViewController: UIViewController {
+final class AssetDistributionViewController: UIViewController {
     
-    private lazy var circularChartWrapperView = DoughnutChartWrapperView(mainTitle: viewModel.config.mainTitle,
+    private lazy var circularChartWrapperView = DoughnutChartWrapperView(title: viewModel.config.title,
                                                                          subTitle: viewModel.config.subTitle)
     
-    private var viewModel: MainViewModelInterface
+    private var viewModel: AssetDistributionViewModelInterface
     
     private let stackView = UIStackView()
     
-    init(viewModel: MainViewModelInterface) {
+    init(viewModel: AssetDistributionViewModelInterface) {
         self.viewModel = viewModel
         super.init(nibName: nil, bundle: nil)
-        title = "자산배분"
         bindOutputs()
     }
     
@@ -30,14 +29,13 @@ final class MainViewController: UIViewController {
     
     override func viewDidLoad() {
         super.viewDidLoad()
-        view.backgroundColor = UIColor(rgb: 0x2A313A)
         setupViews()
         addTapGestureToChartWrapperView()
         viewModel.onViewDidLoad()
     }
     
     private func bindOutputs() {
-        viewModel.onAssetLoad = { [weak self] assets in
+        viewModel.onAssetListLoad = { [weak self] assets in
             self?.setupCircularChartWrapperView(assets: assets)
             self?.setupAssetBarChartWrapperView(assets: assets)
         }
@@ -65,6 +63,10 @@ final class MainViewController: UIViewController {
     }
     
     private func setupViews() {
+        title = viewModel.config.pageTitle
+        navigationController?.navigationBar.titleTextAttributes = [.foregroundColor: UIColor.white]
+        view.backgroundColor = UIColor(rgb: 0x2A313A)
+        
         view.addSubview(circularChartWrapperView)
         circularChartWrapperView.snp.makeConstraints {  make in
             make.horizontalEdges.equalToSuperview()

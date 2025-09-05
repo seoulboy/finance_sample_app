@@ -7,16 +7,16 @@
       <BreakpointProxy
          BreakpointExtensionID = "Xcode.Breakpoint.FileBreakpoint">
          <BreakpointContent
-            uuid = "88E125CE-6EDB-45B0-8B08-53419E77AD0F"
+            uuid = "6F94EAC0-5302-4EAF-8A10-0544770B2743"
             shouldBeEnabled = "Yes"
             ignoreCount = "0"
             continueAfterRunningActions = "No"
-            filePath = "finance_sample_app/Screens/Main/View/MainViewController.swift"
+            filePath = "finance_sample_app/Screens/SignUp/View/SignUpViewController.swift"
             startingColumnNumber = "9223372036854775807"
             endingColumnNumber = "9223372036854775807"
-            startingLineNumber = "64"
-            endingLineNumber = "64"
-            landmarkName = "tappedChartWrapperView()"
+            startingLineNumber = "65"
+            endingLineNumber = "65"
+            landmarkName = "bindOutputs()"
             landmarkType = "7">
          </BreakpointContent>
       </BreakpointProxy>

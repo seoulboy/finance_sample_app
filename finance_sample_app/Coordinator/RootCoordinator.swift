@@ -12,6 +12,7 @@ final class RootCoordinator: Coordinator {
     var navigationController: UINavigationController
     var childCoordinator = [Coordinator]()
     weak var parentCoordinator: Coordinator?
+    weak var viewController: UIViewController?
     
     init(navigationController: UINavigationController) {
         self.navigationController = navigationController
@@ -33,16 +34,16 @@ final class RootCoordinator: Coordinator {
     func stop() {}
     
     func moveToMainScreen() {
-        let coordinator = MainCoordinator(navigationController: navigationController,
-                                          parentCoordinator: self)
-        coordinator.start()
+        let coordinator = AssetDistributionCoordinator(navigationController: navigationController,
+                                                       parentCoordinator: self)
         childCoordinator.append(coordinator)
+        coordinator.start()
     }
     
     func moveToSignUp() {
         let coordinator = SignUpCoordinator(navigationController: navigationController,
                                             parentCoordinator: self)
-        coordinator.start()
         childCoordinator.append(coordinator)
+        coordinator.start()
     }
 }

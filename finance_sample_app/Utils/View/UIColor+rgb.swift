@@ -7,7 +7,7 @@
 
 import UIKit
 
-// ref: https://stackoverflow.com/a/24263296/11581414
+// reference: https://stackoverflow.com/a/24263296/11581414
 
 extension UIColor {
     convenience init(red: Int, green: Int, blue: Int) {

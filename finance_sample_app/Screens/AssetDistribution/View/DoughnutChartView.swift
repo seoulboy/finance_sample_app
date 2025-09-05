@@ -11,12 +11,12 @@ import SnapKit
 final class DoughnutChartWrapperView: UIView {
     
     private var chart: DoughnutChartCircular?
-    private let mainTitleLabel = UILabel()
+    private let titleLabel = UILabel()
     private let subTitleLabel = UILabel()
     private let stackView = UIStackView()
     
-    init(mainTitle: String, subTitle: String) {
-        mainTitleLabel.text = mainTitle
+    init(title: String, subTitle: String) {
+        titleLabel.text = title
         super.init(frame: .zero)
         setupViews()
         setSubtitleAttributedText(with: subTitle)
@@ -58,9 +58,9 @@ final class DoughnutChartWrapperView: UIView {
     }
     
     private func setupViews() {
-        mainTitleLabel.font = .systemFont(ofSize: 20, weight: .bold)
-        mainTitleLabel.numberOfLines = 0
-        mainTitleLabel.textColor = .white
+        titleLabel.font = .systemFont(ofSize: 20, weight: .bold)
+        titleLabel.numberOfLines = 0
+        titleLabel.textColor = .white
         subTitleLabel.font = .systemFont(ofSize: 13)
         subTitleLabel.numberOfLines = 0
         subTitleLabel.textColor = UIColor(rgb: 0xB2B8BB)
@@ -68,7 +68,7 @@ final class DoughnutChartWrapperView: UIView {
         stackView.axis = .vertical
         stackView.spacing = 15
         
-        stackView.addArrangedSubview(mainTitleLabel)
+        stackView.addArrangedSubview(titleLabel)
         stackView.addArrangedSubview(subTitleLabel)
         
         addSubview(stackView)

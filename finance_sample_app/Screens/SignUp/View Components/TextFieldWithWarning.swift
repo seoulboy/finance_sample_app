@@ -27,9 +27,10 @@ final class TextFieldWithWarning: UIView {
     }
     
     func update(_ state: ValidationState) {
-        if state == .valid {
+        switch state {
+        case .idle, .valid:
             warningLabel.isHidden = true
-        } else {
+        case .invalid:
             warningLabel.isHidden = false
         }
     }

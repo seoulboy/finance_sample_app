@@ -6,7 +6,7 @@
 //
 
 enum ValidationState {
-    case none
+    case idle
     case valid
     case invalid
 }

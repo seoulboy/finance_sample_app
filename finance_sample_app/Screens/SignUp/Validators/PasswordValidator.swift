@@ -7,6 +7,8 @@
 
 struct PasswordValidator {
     func validate(_ password: String) -> ValidationState {
+        guard password.isEmpty == false else { return .idle }
+        
         if password.count >= 10,
            let _ = password.first(where: { $0.isUpperCaseEnglishAlphabet }),
            let _ = password.first(where: { $0.isLowerCaseEnglishAlphabet }),

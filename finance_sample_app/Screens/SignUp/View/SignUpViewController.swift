@@ -16,6 +16,10 @@ final class SignUpViewController: UIViewController {
                                                     warning: viewModel.config.idFieldWarning)
     private lazy var passwordField = TextFieldWithWarning(title: viewModel.config.passwordFieldTitle,
                                                           warning: viewModel.config.passwordFieldWarning)
+    
+    private lazy var passwordConfirmField = TextFieldWithWarning(title: viewModel.config.passwordConfirmFieldTitle,
+                                                                 warning: viewModel.config.passwordConfirmFieldWarning)
+    
     private lazy var phoneField = TextFieldWithWarning(title: viewModel.config.phoneFieldTitle,
                                                        warning: viewModel.config.phoneFieldWarning)
     private lazy var emailField = TextFieldWithWarning(title: viewModel.config.emailFieldTitle,
@@ -46,6 +50,7 @@ final class SignUpViewController: UIViewController {
     private func addTargetsViewsWithAction() {
         idField.textField.addTarget(self, action: #selector(idFieldDidChange(_:)), for: .editingChanged)
         passwordField.textField.addTarget(self, action: #selector(passwordFieldDidChange(_:)), for: .editingChanged)
+        passwordConfirmField.textField.addTarget(self, action: #selector(passwordConfirmFieldDidChange(_:)), for: .editingChanged)
         phoneField.textField.addTarget(self, action: #selector(phoneFieldDidChange(_:)), for: .editingChanged)
         emailField.textField.addTarget(self, action: #selector(emailFieldDidChange(_:)), for: .editingChanged)
         submitButton.addTarget(self, action: #selector(tappedSubmit(_:)), for: .touchUpInside)
@@ -58,6 +63,10 @@ final class SignUpViewController: UIViewController {
         
         viewModel.onPasswordFieldState = { [weak self] state in
             self?.passwordField.update(state)
+        }
+        
+        viewModel.onPasswordConfirmFieldState = { [weak self] state in
+            self?.passwordConfirmField.update(state)
         }
         
         viewModel.onPhoneFieldState = { [weak self] state in
@@ -76,10 +85,12 @@ final class SignUpViewController: UIViewController {
     private func setupViews() {
         stackView.axis = .vertical
         stackView.spacing = 15
-
-        [idField, passwordField, phoneField, emailField].forEach {
-            stackView.addArrangedSubview($0)
-        }
+        
+        [idField, passwordField, passwordConfirmField, phoneField, emailField]
+            .forEach {
+                stackView.addArrangedSubview($0)
+            }
+        
         stackView.addArrangedSubview(UIView())
         
         view.addSubview(stackView)
@@ -88,7 +99,7 @@ final class SignUpViewController: UIViewController {
             make.horizontalEdges.equalToSuperview().inset(20)
         }
         
-        submitButton.setTitle("회원가입", for: .normal)
+        submitButton.setTitle(viewModel.config.pageTitle, for: .normal)
         submitButton.isEnabled = false
         
         view.addSubview(submitButton)
@@ -104,6 +115,10 @@ final class SignUpViewController: UIViewController {
     
     @objc func passwordFieldDidChange(_ textField: UITextField) {
         viewModel.updatedPasswordField(textField.text ?? "")
+    }
+    
+    @objc func passwordConfirmFieldDidChange(_ textField: UITextField) {
+        viewModel.updatedPasswordConfirmField(textField.text ?? "")
     }
 
     @objc func emailFieldDidChange(_ textField: UITextField) {

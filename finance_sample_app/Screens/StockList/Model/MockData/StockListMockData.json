@@ -1,0 +1,58 @@
+{
+    "stock_list": [
+        {
+            "title": "MSCI Australia ETF",
+            "description": "커먼웰스은행, 알루미나, 시드니공항 등 호주를 대표하는 70여개 기업을 포함하는 MSCI 지수 종목에 투자하는 ETF",
+            "quantity": 1,
+            "rate_of_return": -0.60
+        },
+        {
+            "title": "MSCI Germany ETF",
+            "description": "SAP, 지멘스, 아디다스 등 독일을 대표하는 59개 기업에 투자하는 ETF",
+            "quantity": 1,
+            "rate_of_return": -0.63
+        },
+        {
+            "title": "MSCI HONG KONG ETF",
+            "description": "AIA생명 등 홍콩거래소에 상장된 상위 우량기업 45개로 구성된 대표지수 구성 종목에 투자하는 ETF",
+            "quantity": 1,
+            "rate_of_return": -3.71
+        },
+        {
+            "title": "MSCI United Kingdom ETF",
+            "description": "HSBC, 보다폰, 유니레버 등 영국을 대표하는 런던증시 상장 109개 기업에 투자하는 ETF",
+            "quantity": 1,
+            "rate_of_return": -0.81
+        },
+        {
+            "title": "MSCI Japan ETF",
+            "description": "도요타, 소니, 소프트뱅크 등 일본을 대표하는 대형주 중심의 MSCI 지수 종목에 투자하는 ETF",
+            "quantity": 2,
+            "rate_of_return": 1.25
+        },
+        {
+            "title": "MSCI China ETF",
+            "description": "텐센트, 알리바바, 중국공상은행 등 중국 대표 기업 100여 개에 투자하는 ETF",
+            "quantity": 3,
+            "rate_of_return": -2.14
+        },
+        {
+            "title": "MSCI USA ETF",
+            "description": "애플, 마이크로소프트, 구글 등 미국의 대표 대형주로 구성된 MSCI 지수 종목에 투자하는 ETF",
+            "quantity": 5,
+            "rate_of_return": 4.32
+        },
+        {
+            "title": "MSCI Emerging Markets ETF",
+            "description": "브라질, 인도, 러시아 등 신흥시장을 대표하는 기업들로 구성된 MSCI 지수 종목에 투자하는 ETF",
+            "quantity": 2,
+            "rate_of_return": -1.76
+        },
+        {
+            "title": "MSCI Canada ETF",
+            "description": "로열뱅크, 엔브리지, 쇼피파이 등 캐나다 주요 기업들로 구성된 MSCI 지수 종목에 투자하는 ETF",
+            "quantity": 1,
+            "rate_of_return": 0.55
+        }
+    ]
+}

@@ -29,7 +29,8 @@
 			isa = PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet;
 			buildPhase = 7138FD242E67E8AD001A6FD6 /* Sources */;
 			membershipExceptions = (
-				Screens/Main/MockData/MainMockData.json,
+				Screens/AssetDistribution/Model/MockData/AssetDistributionMockData.json,
+				Screens/StockList/Model/MockData/StockListMockData.json,
 			);
 		};
 /* End PBXFileSystemSynchronizedGroupBuildPhaseMembershipExceptionSet section */

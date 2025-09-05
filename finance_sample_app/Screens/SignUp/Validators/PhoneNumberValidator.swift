@@ -9,6 +9,8 @@ import Foundation
 
 struct PhoneValidator {
     func validate(_ phone: String) -> ValidationState {
+        guard phone.isEmpty == false else { return .idle }
+        
         let phoneRegEx = "^010(-[0-9]{4}){2}"
         let phonePred = NSPredicate(format:"SELF MATCHES %@", phoneRegEx)
         
